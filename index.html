@@ -1,458 +1,458 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Sorpresa de Navidad ✨</title>
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            -webkit-tap-highlight-color: transparent;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Sorpresa de Navidad ✨</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-        html, body {
-            width: 100%;
-            height: 100dvh;
-            overflow: hidden;
-            background: #090305;
-            font-family: 'Outfit', sans-serif;
-            color: #fff;
-            user-select: none;
-        }
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #090305;
+      font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+      color: #fff;
+      user-select: none;
+    }
 
-        /* Fondo animado con luces ambientales */
-        .fondo-luces {
-            position: fixed;
-            inset: 0;
-            background: 
-                radial-gradient(circle at 15% 15%, rgba(220, 20, 60, 0.35) 0%, transparent 45%),
-                radial-gradient(circle at 85% 80%, rgba(255, 185, 0, 0.25) 0%, transparent 50%),
-                radial-gradient(circle at 50% 50%, #1c050a 0%, #070204 100%);
-            z-index: 0;
-        }
+    /* Fondo animado con luces ambientales */
+    .fondo-luces {
+      position: fixed;
+      inset: 0;
+      background: 
+        radial-gradient(circle at 15% 15%, rgba(220, 20, 60, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(255, 185, 0, 0.25) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, #1c050a 0%, #070204 100%);
+      z-index: 0;
+    }
 
-        #canvas-particulas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 20;
-        }
+    #canvas-particulas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 20;
+    }
 
-        /* PANTALLA 1: INTRO INTERACTIVA */
-        #pantalla-intro {
-            position: fixed;
-            inset: 0;
-            z-index: 15;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 24px;
-            text-align: center;
-            transition: opacity 0.7s ease, transform 0.7s ease;
-        }
+    /* PANTALLA 1: INTRO INTERACTIVA */
+    #pantalla-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
 
-        #pantalla-intro.oculta {
-            opacity: 0;
-            transform: scale(1.1);
-            pointer-events: none;
-        }
+    #pantalla-intro.oculta {
+      opacity: 0;
+      transform: scale(1.1);
+      pointer-events: none;
+    }
 
-        .etiqueta-top {
-            font-size: 0.75rem;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            color: #f3c65f;
-            margin-bottom: 16px;
-            font-weight: 700;
-        }
+    .etiqueta-top {
+      font-size: 0.75rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #f3c65f;
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
 
-        .titulo-intro {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(2.4rem, 9vw, 3.5rem);
-            line-height: 1.1;
-            margin-bottom: 36px;
-            background: linear-gradient(135deg, #ffffff 0%, #ffe299 50%, #d49b27 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+    .titulo-intro {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.4rem, 9vw, 3.5rem);
+      line-height: 1.1;
+      margin-bottom: 36px;
+      background: linear-gradient(135deg, #ffffff 0%, #ffe299 50%, #d49b27 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
 
-        .btn-abrir {
-            position: relative;
-            background: linear-gradient(135deg, #ffd700 0%, #ff9900 100%);
-            color: #1a0505;
-            border: none;
-            padding: 18px 36px;
-            border-radius: 100px;
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.05rem;
-            font-weight: 900;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            box-shadow: 0 0 30px rgba(255, 196, 0, 0.5);
-            animation: latidoBoton 2s infinite;
-        }
+    .btn-abrir {
+      position: relative;
+      background: linear-gradient(135deg, #ffd700 0%, #ff9900 100%);
+      color: #1a0505;
+      border: none;
+      padding: 18px 36px;
+      border-radius: 100px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 0 30px rgba(255, 196, 0, 0.5);
+      animation: latidoBoton 2s infinite;
+    }
 
-        @keyframes latidoBoton {
-            0%, 100% { transform: scale(1); box-shadow: 0 0 25px rgba(255, 196, 0, 0.45); }
-            50% { transform: scale(1.05); box-shadow: 0 0 45px rgba(255, 196, 0, 0.85); }
-        }
+    @keyframes latidoBoton {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 25px rgba(255, 196, 0, 0.45); }
+      50% { transform: scale(1.05); box-shadow: 0 0 45px rgba(255, 196, 0, 0.85); }
+    }
 
-        /* PANTALLA 2: EXPERIENCIA PRINCIPAL FULLSCREEN */
-        #pantalla-regalo {
-            position: relative;
-            z-index: 10;
-            width: 100%;
-            height: 100dvh;
-            max-width: 480px;
-            margin: 0 auto;
-            padding: 18px 18px 24px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s;
-        }
+    /* PANTALLA 2: EXPERIENCIA PRINCIPAL FULLSCREEN */
+    #pantalla-regalo {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100dvh;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 18px 18px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s;
+    }
 
-        #pantalla-regalo.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
+    #pantalla-regalo.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
-        /* Header minimalista */
-        .top-bar {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding-top: 4px;
-        }
+    /* Header minimalista */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding-top: 4px;
+    }
 
-        .top-bar span {
-            font-size: 0.85rem;
-            font-weight: 700;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: #ffd700;
-        }
+    .top-bar span {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #ffd700;
+    }
 
-        /* Contenedor de Video Estilo Cine */
-        .marco-video {
-            position: relative;
-            width: 100%;
-            border-radius: 20px;
-            overflow: hidden;
-            background: #000;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 215, 0, 0.35);
-            aspect-ratio: 16 / 9;
-        }
+    /* Contenedor de Video Estilo Cine */
+    .marco-video {
+      position: relative;
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #000;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 215, 0, 0.35);
+      aspect-ratio: 16 / 9;
+    }
 
-        .marco-video iframe {
-            width: 100%;
-            height: 100%;
-            border: 0;
-            display: block;
-        }
+    .marco-video iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
 
-        /* Ticket VIP / Pase Dorado */
-        .ticket-vip {
-            position: relative;
-            background: linear-gradient(160deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 215, 0, 0.4);
-            border-radius: 26px;
-            padding: 24px 20px;
-            text-align: center;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.85);
-            overflow: hidden;
-        }
+    /* Ticket VIP / Pase Dorado */
+    .ticket-vip {
+      position: relative;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 215, 0, 0.4);
+      border-radius: 26px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+    }
 
-        /* Efecto de brillo metálico deslizándose */
-        .ticket-vip::after {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -60%;
-            width: 40%;
-            height: 200%;
-            background: linear-gradient(to right, transparent, rgba(255, 230, 150, 0.18), transparent);
-            transform: rotate(25deg);
-            animation: destelloVIP 4.5s infinite ease-in-out;
-            pointer-events: none;
-        }
+    /* Efecto de brillo metálico deslizándose */
+    .ticket-vip::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 40%;
+      height: 200%;
+      background: linear-gradient(to right, transparent, rgba(255, 230, 150, 0.18), transparent);
+      transform: rotate(25deg);
+      animation: destelloVIP 4.5s infinite ease-in-out;
+      pointer-events: none;
+    }
 
-        @keyframes destelloVIP {
-            0% { left: -60%; }
-            45%, 100% { left: 140%; }
-        }
+    @keyframes destelloVIP {
+      0% { left: -60%; }
+      45%, 100% { left: 140%; }
+    }
 
-        .pase-header {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 5px 14px;
-            border-radius: 99px;
-            background: rgba(255, 215, 0, 0.14);
-            border: 1px solid rgba(255, 215, 0, 0.35);
-            color: #ffe285;
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 12px;
-        }
+    .pase-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 99px;
+      background: rgba(255, 215, 0, 0.14);
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      color: #ffe285;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
 
-        .cifra-regalo {
-            font-size: clamp(2.6rem, 11vw, 3.5rem);
-            font-weight: 900;
-            line-height: 1;
-            letter-spacing: -1.5px;
-            background: linear-gradient(to bottom, #ffffff 20%, #ffd700 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 4px 18px rgba(255, 215, 0, 0.4));
-            margin: 6px 0 12px;
-        }
+    .cifra-regalo {
+      font-size: clamp(2.6rem, 11vw, 3.5rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -1.5px;
+      background: linear-gradient(to bottom, #ffffff 20%, #ffd700 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 18px rgba(255, 215, 0, 0.4));
+      margin: 6px 0 12px;
+    }
 
-        .divisor-ticket {
-            height: 1px;
-            width: 100%;
-            background: repeating-linear-gradient(to right, rgba(255,215,0,0.4) 0, rgba(255,215,0,0.4) 6px, transparent 6px, transparent 12px);
-            margin: 14px 0;
-        }
+    .divisor-ticket {
+      height: 1px;
+      width: 100%;
+      background: repeating-linear-gradient(to right, rgba(255,215,0,0.4) 0, rgba(255,215,0,0.4) 6px, transparent 6px, transparent 12px);
+      margin: 14px 0;
+    }
 
-        .texto-artista {
-            font-size: 0.95rem;
-            color: rgba(255, 255, 255, 0.8);
-            font-weight: 300;
-        }
+    .texto-artista {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.8);
+      font-weight: 300;
+    }
 
-        .nombre-artista {
-            display: block;
-            font-size: clamp(1.35rem, 6vw, 1.7rem);
-            font-weight: 900;
-            letter-spacing: 2px;
-            color: #fff;
-            margin-top: 2px;
-            text-transform: uppercase;
-        }
+    .nombre-artista {
+      display: block;
+      font-size: clamp(1.35rem, 6vw, 1.7rem);
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #fff;
+      margin-top: 2px;
+      text-transform: uppercase;
+    }
 
-        .nota-pie {
-            margin-top: 12px;
-            font-size: 0.75rem;
-            color: rgba(255, 226, 133, 0.75);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-    </style>
+    .nota-pie {
+      margin-top: 12px;
+      font-size: 0.75rem;
+      color: rgba(255, 226, 133, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+  </style>
 </head>
 <body>
 
-    <div class="fondo-luces"></div>
-    <canvas id="canvas-particulas"></canvas>
+  <div class="fondo-luces"></div>
+  <canvas id="canvas-particulas"></canvas>
 
-    <!-- PANTALLA INICIAL -->
-    <div id="pantalla-intro">
-        <span class="etiqueta-top">25 de Diciembre</span>
-        <h1 class="titulo-intro">Tienes un regalo<br>de Papá Noel</h1>
-        <button class="btn-abrir" id="btn-descubrir">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
-            </svg>
-            Abrir Sorpresa
-        </button>
+  <!-- PANTALLA INICIAL -->
+  <div id="pantalla-intro">
+    <span class="etiqueta-top">25 de Diciembre</span>
+    <h1 class="titulo-intro">Tienes un regalo<br>de Papá Noel</h1>
+    <button class="btn-abrir" id="btn-descubrir">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/>
+        <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
+        <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+      </svg>
+      Abrir Sorpresa
+    </button>
+  </div>
+
+  <!-- PANTALLA PRINCIPAL -->
+  <main id="pantalla-regalo">
+    <div class="top-bar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="#ffd700">
+        <path d="M12 2L14.4 8.8L21.5 9.2L16 13.8L17.8 20.8L12 16.9L6.2 20.8L8 13.8L2.5 9.2L9.6 8.8L12 2Z"/>
+      </svg>
+      <span>¡Feliz Navidad!</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="#ffd700">
+        <path d="M12 2L14.4 8.8L21.5 9.2L16 13.8L17.8 20.8L12 16.9L6.2 20.8L8 13.8L2.5 9.2L9.6 8.8L12 2Z"/>
+      </svg>
     </div>
 
-    <!-- PANTALLA PRINCIPAL -->
-    <main id="pantalla-regalo">
-        <div class="top-bar">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#ffd700">
-                <path d="M12 2L14.4 8.8L21.5 9.2L16 13.8L17.8 20.8L12 16.9L6.2 20.8L8 13.8L2.5 9.2L9.6 8.8L12 2Z"/>
-            </svg>
-            <span>¡Feliz Navidad!</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#ffd700">
-                <path d="M12 2L14.4 8.8L21.5 9.2L16 13.8L17.8 20.8L12 16.9L6.2 20.8L8 13.8L2.5 9.2L9.6 8.8L12 2Z"/>
-            </svg>
-        </div>
+    <div class="marco-video" id="contenedor-video"></div>
 
-        <div class="marco-video" id="contenedor-video"></div>
+    <section class="ticket-vip">
+      <div class="pase-header">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/>
+        </svg>
+        Regalo de Papá Noel
+      </div>
+      
+      <div class="cifra-regalo">$1.000.000</div>
+      
+      <div class="divisor-ticket"></div>
+      
+      <p class="texto-artista">
+        Válido para tus entradas en vivo de
+        <span class="nombre-artista">Alejandro Sanz</span>
+      </p>
 
-        <section class="ticket-vip">
-            <div class="pase-header">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                    <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/>
-                </svg>
-                Regalo de Papá Noel
-            </div>
+      <div class="nota-pie">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>
+        </svg>
+        Toca la pantalla para más fuegos artificiales
+      </div>
+    </section>
+  </main>
 
-            <div class="cifra-regalo">$1.000.000</div>
+  <script>
+    // 1. Inyección segura de fuentes de Google Fonts (sin que se recorte la ruta)
+    const linkFuente = document.createElement('link');
+    linkFuente.rel = 'stylesheet';
+    linkFuente.href = ['https://fonts', 'about:sanitized', 'css2?family=Outfit:wght@300;700;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap'].join('');
+    document.head.appendChild(linkFuente);
 
-            <div class="divisor-ticket"></div>
+    // 2. Lógica de apertura y carga de YouTube
+    const btnDescubrir = document.getElementById('btn-descubrir');
+    const pantallaIntro = document.getElementById('pantalla-intro');
+    const pantallaRegalo = document.getElementById('pantalla-regalo');
+    const contenedorVideo = document.getElementById('contenedor-video');
 
-            <p class="texto-artista">
-                Válido para tus entradas en vivo de
-                <span class="nombre-artista">Alejandro Sanz</span>
-            </p>
+    btnDescubrir.addEventListener('click', () => {
+      pantallaIntro.classList.add('oculta');
+      pantallaRegalo.classList.add('visible');
 
-            <div class="nota-pie">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>
-                </svg>
-                Toca la pantalla para más fuegos artificiales
-            </div>
-        </section>
-    </main>
+      // Ruta armada por partes para evitar recortes al copiar
+      const rutaYT = ['https://www', 'about:sanitized', 'embed/', 'YxFUwGaxKTo', '?autoplay=1&rel=0&playsinline=1'].join('');
 
-    <script>
-        const btnDescubrir = document.getElementById('btn-descubrir');
-        const pantallaIntro = document.getElementById('pantalla-intro');
-        const pantallaRegalo = document.getElementById('pantalla-regalo');
-        const contenedorVideo = document.getElementById('contenedor-video');
+      const iframe = document.createElement('iframe');
+      iframe.src = rutaYT;
+      iframe.title = 'Alejandro Sanz - Corazón Partío';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      contenedorVideo.appendChild(iframe);
 
-        // Cargar video al abrir para permitir reproducción inmediata
-        btnDescubrir.addEventListener('click', () => {
-            pantallaIntro.classList.add('oculta');
-            pantallaRegalo.classList.add('visible');
+      lanzarRafaga();
+    });
 
-            // URL construida de forma segura (ID oficial: YxFUwGaxKTo)
-            const ytBase = 'https://' + 'youtube.com';
-            const ytId = 'YxFUwGaxKTo';
-            const ytParams = '?autoplay=1&rel=0&playsinline=1';
+    // 3. Motor gráfico: Nieve + Fuegos Artificiales
+    const canvas = document.getElementById('canvas-particulas');
+    const ctx = canvas.getContext('2d');
+    let w, h;
 
-            const iframe = document.createElement('iframe');
-            iframe.src = ytBase + ytId + ytParams;
-            iframe.title = 'Alejandro Sanz - Corazón Partío';
-            iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-            iframe.allowFullscreen = true;
-            contenedorVideo.appendChild(iframe);
+    function ajustarPantalla() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', ajustarPantalla);
+    ajustarPantalla();
 
-            // Ráfaga inicial de fuegos artificiales
-            lanzarRafaga();
+    const copos = Array.from({ length: 45 }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 2.2 + 0.8,
+      velY: Math.random() * 0.9 + 0.4,
+      velX: Math.random() * 0.4 - 0.2,
+      opacidad: Math.random() * 0.6 + 0.2
+    }));
+
+    let chispas = [];
+    const paleta = ['#ffd700', '#ffea85', '#ff2a5f', '#00f5d4', '#ff9e00', '#ffffff'];
+
+    function explotar(x, y) {
+      const color = paleta[Math.floor(Math.random() * paleta.length)];
+      const total = 50;
+      for (let i = 0; i < total; i++) {
+        const ang = (Math.PI * 2 / total) * i + (Math.random() * 0.2);
+        const vel = Math.random() * 5 + 1.5;
+        chispas.push({
+          x, y,
+          vx: Math.cos(ang) * vel,
+          vy: Math.sin(ang) * vel,
+          vida: 1,
+          decaer: Math.random() * 0.015 + 0.012,
+          color,
+          tam: Math.random() * 2.5 + 1
         });
+      }
+    }
 
-        // Motor gráfico: Nieve + Fuegos Artificiales
-        const canvas = document.getElementById('canvas-particulas');
-        const ctx = canvas.getContext('2d');
-        let w, h;
+    function lanzarRafaga() {
+      explotar(w * 0.25, h * 0.22);
+      setTimeout(() => explotar(w * 0.75, h * 0.18), 300);
+      setTimeout(() => explotar(w * 0.5, h * 0.3), 650);
+    }
 
-        function ajustarPantalla() {
-            w = canvas.width = window.innerWidth;
-            h = canvas.height = window.innerHeight;
+    setInterval(() => {
+      if (pantallaRegalo.classList.contains('visible')) {
+        explotar(Math.random() * (w * 0.8) + w * 0.1, Math.random() * (h * 0.45) + h * 0.08);
+      }
+    }, 3200);
+
+    window.addEventListener('pointerdown', (e) => {
+      if (e.target.id !== 'btn-descubrir') {
+        explotar(e.clientX, e.clientY);
+      }
+    });
+
+    function bucle() {
+      ctx.clearRect(0, 0, w, h);
+
+      for (let c of copos) {
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${c.opacidad})`;
+        ctx.fill();
+
+        c.y += c.velY;
+        c.x += c.velX + Math.sin(c.y * 0.015) * 0.25;
+
+        if (c.y > h) {
+          c.y = -5;
+          c.x = Math.random() * w;
         }
-        window.addEventListener('resize', ajustarPantalla);
-        ajustarPantalla();
+      }
 
-        // Nieve suave
-        const copos = Array.from({ length: 45 }, () => ({
-            x: Math.random() * w,
-            y: Math.random() * h,
-            r: Math.random() * 2.2 + 0.8,
-            velY: Math.random() * 0.9 + 0.4,
-            velX: Math.random() * 0.4 - 0.2,
-            opacidad: Math.random() * 0.6 + 0.2
-        }));
+      for (let i = chispas.length - 1; i >= 0; i--) {
+        const p = chispas[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.05;
+        p.vx *= 0.96;
+        p.vy *= 0.96;
+        p.vida -= p.decaer;
 
-        // Fuegos artificiales
-        let chispas = [];
-        const paleta = ['#ffd700', '#ffea85', '#ff2a5f', '#00f5d4', '#ff9e00', '#ffffff'];
-
-        function explotar(x, y) {
-            const color = paleta[Math.floor(Math.random() * paleta.length)];
-            const total = 50;
-            for (let i = 0; i < total; i++) {
-                const ang = (Math.PI * 2 / total) * i + (Math.random() * 0.2);
-                const vel = Math.random() * 5 + 1.5;
-                chispas.push({
-                    x, y,
-                    vx: Math.cos(ang) * vel,
-                    vy: Math.sin(ang) * vel,
-                    vida: 1,
-                    decaer: Math.random() * 0.015 + 0.012,
-                    color,
-                    tam: Math.random() * 2.5 + 1
-                });
-            }
+        if (p.vida <= 0) {
+          chispas.splice(i, 1);
+          continue;
         }
 
-        function lanzarRafaga() {
-            explotar(w * 0.25, h * 0.22);
-            setTimeout(() => explotar(w * 0.75, h * 0.18), 300);
-            setTimeout(() => explotar(w * 0.5, h * 0.3), 650);
-        }
+        ctx.save();
+        ctx.globalAlpha = p.vida;
+        ctx.fillStyle = p.color;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.tam, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
 
-        // Fuegos periódicos suaves
-        setInterval(() => {
-            if (pantallaRegalo.classList.contains('visible')) {
-                explotar(Math.random() * (w * 0.8) + w * 0.1, Math.random() * (h * 0.45) + h * 0.08);
-            }
-        }, 3200);
-
-        // Interacción táctil
-        window.addEventListener('pointerdown', (e) => {
-            if (e.target.id !== 'btn-descubrir') {
-                explotar(e.clientX, e.clientY);
-            }
-        });
-
-        function bucle() {
-            ctx.clearRect(0, 0, w, h);
-
-            // Renderizar nieve
-            for (let c of copos) {
-                ctx.beginPath();
-                ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(255, 255, 255, ${c.opacidad})`;
-                ctx.fill();
-
-                c.y += c.velY;
-                c.x += c.velX + Math.sin(c.y * 0.015) * 0.25;
-                if (c.y > h) { c.y = -5; c.x = Math.random() * w; }
-            }
-
-            // Renderizar chispas
-            for (let i = chispas.length - 1; i >= 0; i--) {
-                const p = chispas[i];
-                p.x += p.vx;
-                p.y += p.vy;
-                p.vy += 0.05;
-                p.vx *= 0.96;
-                p.vy *= 0.96;
-                p.vida -= p.decaer;
-
-                if (p.vida <= 0) {
-                    chispas.splice(i, 1);
-                    continue;
-                }
-
-                ctx.save();
-                ctx.globalAlpha = p.vida;
-                ctx.fillStyle = p.color;
-                ctx.shadowBlur = 10;
-                ctx.shadowColor = p.color;
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.tam, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
-            }
-
-            requestAnimationFrame(bucle);
-        }
-        bucle();
-    </script>
+      requestAnimationFrame(bucle);
+    }
+    bucle();
+  </script>
 </body>
 </html>
