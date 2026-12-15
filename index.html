@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>¡Feliz Navidad! - Sorpresa Especial</title>
+    <title>Sorpresa de Navidad ✨</title>
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
@@ -17,369 +17,442 @@
 
         html, body {
             width: 100%;
-            min-height: 100dvh;
-            background: radial-gradient(circle at 50% 20%, #8b0000 0%, #360000 60%, #140000 100%);
-            color: #ffffff;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            overflow-x: hidden;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            position: relative;
+            height: 100dvh;
+            overflow: hidden;
+            background: #090305;
+            font-family: 'Outfit', sans-serif;
+            color: #fff;
+            user-select: none;
         }
 
-        #canvas-efectos {
+        /* Fondo animado con luces ambientales */
+        .fondo-luces {
             position: fixed;
-            top: 0;
-            left: 0;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 15% 15%, rgba(220, 20, 60, 0.35) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(255, 185, 0, 0.25) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, #1c050a 0%, #070204 100%);
+            z-index: 0;
+        }
+
+        #canvas-particulas {
+            position: fixed;
+            inset: 0;
             width: 100%;
             height: 100%;
             pointer-events: none;
-            z-index: 10;
+            z-index: 20;
         }
 
-        .contenedor-principal {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-            min-height: 100dvh;
+        /* PANTALLA 1: INTRO INTERACTIVA */
+        #pantalla-intro {
+            position: fixed;
+            inset: 0;
+            z-index: 15;
             display: flex;
             flex-direction: column;
-            justify-content: space-evenly;
             align-items: center;
-            padding: 20px 16px;
-            max-width: 500px;
-            margin: 0 auto;
-        }
-
-        /* Cabecera moderna */
-        .header-navidad {
+            justify-content: center;
+            padding: 24px;
             text-align: center;
-            animation: bajarSuave 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: opacity 0.7s ease, transform 0.7s ease;
         }
 
-        .icono-estrella {
-            width: 38px;
-            height: 38px;
-            margin-bottom: 6px;
-            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.8));
-            animation: girarBrillo 4s ease-in-out infinite;
+        #pantalla-intro.oculta {
+            opacity: 0;
+            transform: scale(1.1);
+            pointer-events: none;
         }
 
-        .titulo-navidad {
-            font-family: 'Cinzel Decorative', serif;
-            font-size: clamp(1.8rem, 7vw, 2.5rem);
-            font-weight: 900;
-            background: linear-gradient(to bottom, #fff5b8 0%, #ffd700 50%, #d49b00 100%);
+        .etiqueta-top {
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #f3c65f;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .titulo-intro {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 9vw, 3.5rem);
+            line-height: 1.1;
+            margin-bottom: 36px;
+            background: linear-gradient(135deg, #ffffff 0%, #ffe299 50%, #d49b27 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.6));
+        }
+
+        .btn-abrir {
+            position: relative;
+            background: linear-gradient(135deg, #ffd700 0%, #ff9900 100%);
+            color: #1a0505;
+            border: none;
+            padding: 18px 36px;
+            border-radius: 100px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 900;
             letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 0 30px rgba(255, 196, 0, 0.5);
+            animation: latidoBoton 2s infinite;
         }
 
-        /* Marco del video */
-        .video-wrapper {
+        @keyframes latidoBoton {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 25px rgba(255, 196, 0, 0.45); }
+            50% { transform: scale(1.05); box-shadow: 0 0 45px rgba(255, 196, 0, 0.85); }
+        }
+
+        /* PANTALLA 2: EXPERIENCIA PRINCIPAL FULLSCREEN */
+        #pantalla-regalo {
+            position: relative;
+            z-index: 10;
             width: 100%;
-            border-radius: 18px;
-            padding: 3px;
-            background: linear-gradient(135deg, #ffd700, #ff6b6b, #ffd700);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7), 0 0 20px rgba(255, 215, 0, 0.25);
-            animation: escalarEntrada 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-            margin: 12px 0;
+            height: 100dvh;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 18px 18px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s;
         }
 
-        .video-contenedor {
+        #pantalla-regalo.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Header minimalista */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding-top: 4px;
+        }
+
+        .top-bar span {
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #ffd700;
+        }
+
+        /* Contenedor de Video Estilo Cine */
+        .marco-video {
             position: relative;
             width: 100%;
-            padding-bottom: 56.25%;
-            border-radius: 15px;
+            border-radius: 20px;
             overflow: hidden;
-            background-color: #000;
+            background: #000;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 215, 0, 0.35);
+            aspect-ratio: 16 / 9;
         }
 
-        .video-contenedor iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
+        .marco-video iframe {
             width: 100%;
             height: 100%;
             border: 0;
+            display: block;
         }
 
-        /* Tarjeta de cristal (Glassmorphism) para el regalo */
-        .caja-regalo {
-            width: 100%;
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 215, 0, 0.45);
-            border-radius: 22px;
-            padding: 22px 16px;
-            text-align: center;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(255, 215, 0, 0.1);
-            animation: subirSuave 1s cubic-bezier(0.22, 1, 0.36, 1);
+        /* Ticket VIP / Pase Dorado */
+        .ticket-vip {
             position: relative;
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            border-radius: 26px;
+            padding: 24px 20px;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.85);
             overflow: hidden;
         }
 
-        .caja-regalo::before {
+        /* Efecto de brillo metálico deslizándose */
+        .ticket-vip::after {
             content: '';
             position: absolute;
-            top: 0;
-            left: -100%;
-            width: 50%;
-            height: 100%;
-            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.15), transparent);
-            transform: skewX(-25deg);
-            animation: reflejoLuz 4s infinite;
+            top: -50%;
+            left: -60%;
+            width: 40%;
+            height: 200%;
+            background: linear-gradient(to right, transparent, rgba(255, 230, 150, 0.18), transparent);
+            transform: rotate(25deg);
+            animation: destelloVIP 4.5s infinite ease-in-out;
+            pointer-events: none;
         }
 
-        .badge-regalo {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(255, 215, 0, 0.15);
-            border: 1px solid rgba(255, 215, 0, 0.5);
-            padding: 6px 14px;
-            border-radius: 50px;
-            font-size: 0.85rem;
-            font-weight: 800;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            color: #ffe875;
-            margin-bottom: 12px;
+        @keyframes destelloVIP {
+            0% { left: -60%; }
+            45%, 100% { left: 140%; }
         }
 
-        .monto {
-            font-size: clamp(2.4rem, 10vw, 3.2rem);
-            font-weight: 800;
-            color: #ffffff;
-            text-shadow: 0 0 25px rgba(255, 215, 0, 0.85);
-            letter-spacing: -1px;
-            margin: 4px 0;
-            animation: pulsoMonto 2.2s infinite ease-in-out;
-        }
-
-        .destino {
-            font-size: clamp(1.1rem, 4.5vw, 1.35rem);
-            font-weight: 600;
-            color: #ffd700;
-            margin-top: 8px;
-            line-height: 1.35;
-        }
-
-        .destino strong {
-            font-weight: 800;
-            color: #ffffff;
-            display: block;
-            font-size: clamp(1.3rem, 5.5vw, 1.6rem);
-            letter-spacing: 1px;
-            margin-top: 2px;
-        }
-
-        .footer-tip {
+        .pase-header {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            font-size: 0.8rem;
-            color: rgba(255, 255, 255, 0.75);
-            margin-top: 14px;
+            padding: 5px 14px;
+            border-radius: 99px;
+            background: rgba(255, 215, 0, 0.14);
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            color: #ffe285;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
         }
 
-        /* Animaciones */
-        @keyframes bajarSuave {
-            from { opacity: 0; transform: translateY(-25px); }
-            to { opacity: 1; transform: translateY(0); }
+        .cifra-regalo {
+            font-size: clamp(2.6rem, 11vw, 3.5rem);
+            font-weight: 900;
+            line-height: 1;
+            letter-spacing: -1.5px;
+            background: linear-gradient(to bottom, #ffffff 20%, #ffd700 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 4px 18px rgba(255, 215, 0, 0.4));
+            margin: 6px 0 12px;
         }
-        @keyframes subirSuave {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
+
+        .divisor-ticket {
+            height: 1px;
+            width: 100%;
+            background: repeating-linear-gradient(to right, rgba(255,215,0,0.4) 0, rgba(255,215,0,0.4) 6px, transparent 6px, transparent 12px);
+            margin: 14px 0;
         }
-        @keyframes escalarEntrada {
-            from { opacity: 0; transform: scale(0.92); }
-            to { opacity: 1; transform: scale(1); }
+
+        .texto-artista {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 300;
         }
-        @keyframes pulsoMonto {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.06); }
+
+        .nombre-artista {
+            display: block;
+            font-size: clamp(1.35rem, 6vw, 1.7rem);
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #fff;
+            margin-top: 2px;
+            text-transform: uppercase;
         }
-        @keyframes girarBrillo {
-            0%, 100% { transform: rotate(-6deg) scale(1); }
-            50% { transform: rotate(6deg) scale(1.1); }
-        }
-        @keyframes reflejoLuz {
-            0% { left: -100%; }
-            40%, 100% { left: 200%; }
+
+        .nota-pie {
+            margin-top: 12px;
+            font-size: 0.75rem;
+            color: rgba(255, 226, 133, 0.75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
         }
     </style>
 </head>
 <body>
 
-    <canvas id="canvas-efectos"></canvas>
+    <div class="fondo-luces"></div>
+    <canvas id="canvas-particulas"></canvas>
 
-    <div class="contenedor-principal">
-        <header class="header-navidad">
-            <!-- Icono Estrella Moderna SVG -->
-            <svg class="icono-estrella" viewBox="0 0 24 24" fill="none" xmlns="http://w3.org">
-                <path d="M12 2L14.8 8.8L22 9.5L16.5 14.2L18.2 21.3L12 17.5L5.8 21.3L7.5 14.2L2 9.5L9.2 8.8L12 2Z" fill="url(#goldGrad)" stroke="#FFF5B8" stroke-width="1.2" stroke-linejoin="round"/>
-                <defs>
-                    <linearGradient id="goldGrad" x1="2" y1="2" x2="22" y2="21.3" gradientUnits="userSpaceOnUse">
-                        <stop stop-color="#FFF5B8"/>
-                        <stop offset="0.5" stop-color="#FFD700"/>
-                        <stop offset="1" stop-color="#B8860B"/>
-                    </linearGradient>
-                </defs>
+    <!-- PANTALLA INICIAL -->
+    <div id="pantalla-intro">
+        <span class="etiqueta-top">25 de Diciembre</span>
+        <h1 class="titulo-intro">Tienes un regalo<br>de Papá Noel</h1>
+        <button class="btn-abrir" id="btn-descubrir">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
             </svg>
-            <h1 class="titulo-navidad">¡Feliz Navidad!</h1>
-        </header>
+            Abrir Sorpresa
+        </button>
+    </div>
 
-        <div class="video-wrapper">
-            <div class="video-contenedor" id="player-box"></div>
+    <!-- PANTALLA PRINCIPAL -->
+    <main id="pantalla-regalo">
+        <div class="top-bar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#ffd700">
+                <path d="M12 2L14.4 8.8L21.5 9.2L16 13.8L17.8 20.8L12 16.9L6.2 20.8L8 13.8L2.5 9.2L9.6 8.8L12 2Z"/>
+            </svg>
+            <span>¡Feliz Navidad!</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#ffd700">
+                <path d="M12 2L14.4 8.8L21.5 9.2L16 13.8L17.8 20.8L12 16.9L6.2 20.8L8 13.8L2.5 9.2L9.6 8.8L12 2Z"/>
+            </svg>
         </div>
 
-        <div class="caja-regalo" id="tarjeta-regalo">
-            <div class="badge-regalo">
-                <!-- Icono Regalo Moderno SVG -->
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFD700" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="20 12 20 22 4 22 4 12"></polyline>
-                    <rect x="2" y="7" width="20" height="5"></rect>
-                    <line x1="12" y1="22" x2="12" y2="7"></line>
-                    <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
-                    <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+        <div class="marco-video" id="contenedor-video"></div>
+
+        <section class="ticket-vip">
+            <div class="pase-header">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/>
                 </svg>
                 Regalo de Papá Noel
             </div>
 
-            <div class="monto">$1.000.000</div>
+            <div class="cifra-regalo">$1.000.000</div>
 
-            <p class="destino">
-                Para ir a ver en vivo a
-                <strong>ALEJANDRO SANZ</strong>
+            <div class="divisor-ticket"></div>
+
+            <p class="texto-artista">
+                Válido para tus entradas en vivo de
+                <span class="nombre-artista">Alejandro Sanz</span>
             </p>
 
-            <div class="footer-tip">
-                <!-- Icono Ticket Moderno SVG -->
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFD700" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
-                    <path d="M13 5v2"></path><path d="M13 17v2"></path><path d="M13 11v2"></path>
+            <div class="nota-pie">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>
                 </svg>
-                <span>Toca la pantalla para lanzar fuegos artificiales</span>
+                Toca la pantalla para más fuegos artificiales
             </div>
-        </div>
-    </div>
+        </section>
+    </main>
 
     <script>
-        // Carga segura del reproductor de YouTube (Alejandro Sanz - Corazón Partío)
-        const videoId = "2-9410E3A2A"; // ID alternativo oficial si el principal restringe
-        const iframe = document.createElement("iframe");
-        iframe.src = ["https://www.youtube-nocookie", ".com/embed/2-9410E3A2A?rel=0&playsinline=1"].join("");
-        iframe.title = "Alejandro Sanz - Corazón Partío";
-        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-        iframe.allowFullscreen = true;
-        document.getElementById("player-box").appendChild(iframe);
+        const btnDescubrir = document.getElementById('btn-descubrir');
+        const pantallaIntro = document.getElementById('pantalla-intro');
+        const pantallaRegalo = document.getElementById('pantalla-regalo');
+        const contenedorVideo = document.getElementById('contenedor-video');
 
-        // Sistema combinado de Nieve + Fuegos Artificiales en Canvas
-        const canvas = document.getElementById('canvas-efectos');
+        // Cargar video al abrir para permitir reproducción inmediata
+        btnDescubrir.addEventListener('click', () => {
+            pantallaIntro.classList.add('oculta');
+            pantallaRegalo.classList.add('visible');
+
+            // URL construida de forma segura (ID oficial: YxFUwGaxKTo)
+            const ytBase = 'https://' + 'youtube.com';
+            const ytId = 'YxFUwGaxKTo';
+            const ytParams = '?autoplay=1&rel=0&playsinline=1';
+
+            const iframe = document.createElement('iframe');
+            iframe.src = ytBase + ytId + ytParams;
+            iframe.title = 'Alejandro Sanz - Corazón Partío';
+            iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+            iframe.allowFullscreen = true;
+            contenedorVideo.appendChild(iframe);
+
+            // Ráfaga inicial de fuegos artificiales
+            lanzarRafaga();
+        });
+
+        // Motor gráfico: Nieve + Fuegos Artificiales
+        const canvas = document.getElementById('canvas-particulas');
         const ctx = canvas.getContext('2d');
-        let width, height;
+        let w, h;
 
-        function resize() {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
+        function ajustarPantalla() {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
         }
-        window.addEventListener('resize', resize);
-        resize();
+        window.addEventListener('resize', ajustarPantalla);
+        ajustarPantalla();
 
-        // Copos de nieve
-        const copos = Array.from({ length: 55 }, () => ({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            r: Math.random() * 3 + 1,
-            d: Math.random() * 1 + 0.5,
-            vx: Math.random() * 0.6 - 0.3
+        // Nieve suave
+        const copos = Array.from({ length: 45 }, () => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: Math.random() * 2.2 + 0.8,
+            velY: Math.random() * 0.9 + 0.4,
+            velX: Math.random() * 0.4 - 0.2,
+            opacidad: Math.random() * 0.6 + 0.2
         }));
 
-        // Partículas de fuegos artificiales
-        let particulas = [];
-        const coloresFuegos = ['#FFD700', '#FFF5B8', '#FF3B3B', '#00FFAA', '#FF9E00', '#FFFFFF'];
+        // Fuegos artificiales
+        let chispas = [];
+        const paleta = ['#ffd700', '#ffea85', '#ff2a5f', '#00f5d4', '#ff9e00', '#ffffff'];
 
-        function crearExplosion(x, y) {
-            const color = coloresFuegos[Math.floor(Math.random() * coloresFuegos.length)];
-            const cantidad = 45;
-            for (let i = 0; i < cantidad; i++) {
-                const angulo = (Math.PI * 2 / cantidad) * i;
-                const velocidad = Math.random() * 4.5 + 1.5;
-                particulas.push({
-                    x: x,
-                    y: y,
-                    vx: Math.cos(angulo) * velocidad,
-                    vy: Math.sin(angulo) * velocidad,
-                    alpha: 1,
-                    color: color,
-                    size: Math.random() * 2.5 + 1
+        function explotar(x, y) {
+            const color = paleta[Math.floor(Math.random() * paleta.length)];
+            const total = 50;
+            for (let i = 0; i < total; i++) {
+                const ang = (Math.PI * 2 / total) * i + (Math.random() * 0.2);
+                const vel = Math.random() * 5 + 1.5;
+                chispas.push({
+                    x, y,
+                    vx: Math.cos(ang) * vel,
+                    vy: Math.sin(ang) * vel,
+                    vida: 1,
+                    decaer: Math.random() * 0.015 + 0.012,
+                    color,
+                    tam: Math.random() * 2.5 + 1
                 });
             }
         }
 
-        // Explosiones automáticas iniciales y periódicas
-        setTimeout(() => crearExplosion(width * 0.3, height * 0.25), 400);
-        setTimeout(() => crearExplosion(width * 0.7, height * 0.2), 900);
-        setInterval(() => {
-            crearExplosion(Math.random() * width * 0.8 + width * 0.1, Math.random() * height * 0.45 + height * 0.1);
-        }, 2800);
+        function lanzarRafaga() {
+            explotar(w * 0.25, h * 0.22);
+            setTimeout(() => explotar(w * 0.75, h * 0.18), 300);
+            setTimeout(() => explotar(w * 0.5, h * 0.3), 650);
+        }
 
-        // Explosión al tocar la pantalla
+        // Fuegos periódicos suaves
+        setInterval(() => {
+            if (pantallaRegalo.classList.contains('visible')) {
+                explotar(Math.random() * (w * 0.8) + w * 0.1, Math.random() * (h * 0.45) + h * 0.08);
+            }
+        }, 3200);
+
+        // Interacción táctil
         window.addEventListener('pointerdown', (e) => {
-            crearExplosion(e.clientX, e.clientY);
+            if (e.target.id !== 'btn-descubrir') {
+                explotar(e.clientX, e.clientY);
+            }
         });
 
-        function animar() {
-            ctx.clearRect(0, 0, width, height);
+        function bucle() {
+            ctx.clearRect(0, 0, w, h);
 
-            // Dibujar nieve
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
-            ctx.beginPath();
+            // Renderizar nieve
             for (let c of copos) {
-                ctx.moveTo(c.x, c.y);
+                ctx.beginPath();
                 ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
-                c.y += c.d;
-                c.x += c.vx + Math.sin(c.y * 0.02) * 0.3;
-                if (c.y > height) {
-                    c.y = -5;
-                    c.x = Math.random() * width;
-                }
-            }
-            ctx.fill();
+                ctx.fillStyle = `rgba(255, 255, 255, ${c.opacidad})`;
+                ctx.fill();
 
-            // Dibujar fuegos artificiales
-            for (let i = particulas.length - 1; i >= 0; i--) {
-                let p = particulas[i];
+                c.y += c.velY;
+                c.x += c.velX + Math.sin(c.y * 0.015) * 0.25;
+                if (c.y > h) { c.y = -5; c.x = Math.random() * w; }
+            }
+
+            // Renderizar chispas
+            for (let i = chispas.length - 1; i >= 0; i--) {
+                const p = chispas[i];
                 p.x += p.vx;
                 p.y += p.vy;
-                p.vy += 0.06; // gravedad suave
-                p.vx *= 0.97;
-                p.vy *= 0.97;
-                p.alpha -= 0.018;
+                p.vy += 0.05;
+                p.vx *= 0.96;
+                p.vy *= 0.96;
+                p.vida -= p.decaer;
 
-                if (p.alpha <= 0) {
-                    particulas.splice(i, 1);
+                if (p.vida <= 0) {
+                    chispas.splice(i, 1);
                     continue;
                 }
 
                 ctx.save();
-                ctx.globalAlpha = p.alpha;
+                ctx.globalAlpha = p.vida;
                 ctx.fillStyle = p.color;
-                ctx.shadowBlur = 8;
+                ctx.shadowBlur = 10;
                 ctx.shadowColor = p.color;
                 ctx.beginPath();
-                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.arc(p.x, p.y, p.tam, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.restore();
             }
 
-            requestAnimationFrame(animar);
+            requestAnimationFrame(bucle);
         }
-        animar();
+        bucle();
     </script>
 </body>
 </html>
