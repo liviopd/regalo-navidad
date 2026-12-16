@@ -17,7 +17,7 @@
       height: 100dvh;
       overflow: hidden;
       background: #090305;
-      font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       color: #fff;
       user-select: none;
     }
@@ -72,7 +72,8 @@
     }
 
     .titulo-intro {
-      font-family: 'Playfair Display', Georgia, serif;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-weight: 700;
       font-size: clamp(2.4rem, 9vw, 3.5rem);
       line-height: 1.1;
       margin-bottom: 36px;
@@ -114,7 +115,7 @@
       height: 100dvh;
       max-width: 480px;
       margin: 0 auto;
-      padding: 18px 18px 24px;
+      padding: 16px 16px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -145,7 +146,7 @@
       color: #ffd700;
     }
 
-    /* Contenedor de Video Estilo Cine */
+    /* Contenedor de Video Estilo Cine 16:9 */
     .marco-video {
       position: relative;
       width: 100%;
@@ -156,10 +157,10 @@
       aspect-ratio: 16 / 9;
     }
 
-    .marco-video iframe {
+    .marco-video video {
       width: 100%;
       height: 100%;
-      border: 0;
+      object-fit: cover;
       display: block;
     }
 
@@ -171,7 +172,7 @@
       -webkit-backdrop-filter: blur(20px);
       border: 1px solid rgba(255, 215, 0, 0.4);
       border-radius: 26px;
-      padding: 24px 20px;
+      padding: 22px 18px;
       text-align: center;
       box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.85);
       overflow: hidden;
@@ -209,11 +210,11 @@
       font-weight: 700;
       letter-spacing: 2px;
       text-transform: uppercase;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .cifra-regalo {
-      font-size: clamp(2.6rem, 11vw, 3.5rem);
+      font-size: clamp(2.5rem, 11vw, 3.4rem);
       font-weight: 900;
       line-height: 1;
       letter-spacing: -1.5px;
@@ -221,35 +222,46 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 4px 18px rgba(255, 215, 0, 0.4));
-      margin: 6px 0 12px;
+      margin: 6px 0 10px;
     }
 
     .divisor-ticket {
       height: 1px;
       width: 100%;
       background: repeating-linear-gradient(to right, rgba(255,215,0,0.4) 0, rgba(255,215,0,0.4) 6px, transparent 6px, transparent 12px);
-      margin: 14px 0;
+      margin: 12px 0;
     }
 
     .texto-artista {
-      font-size: 0.95rem;
-      color: rgba(255, 255, 255, 0.8);
-      font-weight: 300;
+      font-size: 0.92rem;
+      line-height: 1.4;
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 400;
     }
 
     .nombre-artista {
       display: block;
-      font-size: clamp(1.35rem, 6vw, 1.7rem);
+      font-size: clamp(1.3rem, 5.8vw, 1.65rem);
       font-weight: 900;
       letter-spacing: 2px;
       color: #fff;
-      margin-top: 2px;
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+
+    .sub-fecha {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #ffd700;
+      margin-top: 4px;
       text-transform: uppercase;
     }
 
     .nota-pie {
       margin-top: 12px;
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       color: rgba(255, 226, 133, 0.75);
       display: flex;
       align-items: center;
@@ -289,7 +301,9 @@
       </svg>
     </div>
 
-    <div class="marco-video" id="contenedor-video"></div>
+    <div class="marco-video" id="contenedor-video">
+      <video id="video-sorpresa" src="video.mp4" playsinline controls preload="auto"></video>
+    </div>
 
     <section class="ticket-vip">
       <div class="pase-header">
@@ -304,8 +318,9 @@
       <div class="divisor-ticket"></div>
       
       <p class="texto-artista">
-        Válido para tus entradas en vivo de
+        Ya tenés tus entradas y pasajes... ahora a disfrutar a pleno tu viaje para ver en vivo a
         <span class="nombre-artista">Alejandro Sanz</span>
+        <span class="sub-fecha">9 de Marzo • Movistar Arena</span>
       </p>
 
       <div class="nota-pie">
@@ -318,36 +333,20 @@
   </main>
 
   <script>
-    // 1. Inyección segura de fuentes de Google Fonts (sin que se recorte la ruta)
-    const linkFuente = document.createElement('link');
-    linkFuente.rel = 'stylesheet';
-    linkFuente.href = ['https://fonts', 'about:sanitized', 'css2?family=Outfit:wght@300;700;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap'].join('');
-    document.head.appendChild(linkFuente);
-
-    // 2. Lógica de apertura y carga de YouTube
     const btnDescubrir = document.getElementById('btn-descubrir');
     const pantallaIntro = document.getElementById('pantalla-intro');
     const pantallaRegalo = document.getElementById('pantalla-regalo');
-    const contenedorVideo = document.getElementById('contenedor-video');
+    const videoSorpresa = document.getElementById('video-sorpresa');
 
     btnDescubrir.addEventListener('click', () => {
       pantallaIntro.classList.add('oculta');
       pantallaRegalo.classList.add('visible');
 
-      // Ruta armada por partes para evitar recortes al copiar
-      const rutaYT = ['https://www', 'about:sanitized', 'embed/', 'YxFUwGaxKTo', '?autoplay=1&rel=0&playsinline=1'].join('');
-
-      const iframe = document.createElement('iframe');
-      iframe.src = rutaYT;
-      iframe.title = 'Alejandro Sanz - Corazón Partío';
-      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-      iframe.allowFullscreen = true;
-      contenedorVideo.appendChild(iframe);
-
+      videoSorpresa.play().catch(() => {});
       lanzarRafaga();
     });
 
-    // 3. Motor gráfico: Nieve + Fuegos Artificiales
+    // Motor gráfico: Nieve + Fuegos Artificiales
     const canvas = document.getElementById('canvas-particulas');
     const ctx = canvas.getContext('2d');
     let w, h;
@@ -402,7 +401,7 @@
     }, 3200);
 
     window.addEventListener('pointerdown', (e) => {
-      if (e.target.id !== 'btn-descubrir') {
+      if (e.target.id !== 'btn-descubrir' && e.target.id !== 'video-sorpresa') {
         explotar(e.clientX, e.clientY);
       }
     });
