@@ -425,9 +425,12 @@
 
         const tipo = btn.getAttribute('data-opcion');
         const textoCodificado = encodeURIComponent(mensajesWhatsApp[tipo]);
-        const dominio = "https://whatsapp.com";
+        const subdominio = "api.";
+        const dominio = "whatsapp.com";
         const ruta = "/send";
-        const urlFinal = dominio + ruta + "?phone=" + TELEFONO_REPRESENTANTE + "&text=" + textoCodificado;
+        const urlFinal = "https://" + subdominio + dominio + ruta + "?phone=" + TELEFONO_REPRESENTANTE + "&text=" + textoCodificado;
+
+        window.location.href = urlFinal;
 
 
         window.location.href = urlWhatsApp;
