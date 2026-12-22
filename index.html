@@ -425,7 +425,10 @@
 
         const tipo = btn.getAttribute('data-opcion');
         const textoCodificado = encodeURIComponent(mensajesWhatsApp[tipo]);
-        const urlWhatsApp = `https://wa.me{TELEFONO_REPRESENTANTE}?text=${textoCodificado}`;
+        const dominio = "https://whatsapp.com";
+        const ruta = "/send";
+        const urlFinal = dominio + ruta + "?phone=" + TELEFONO_REPRESENTANTE + "&text=" + textoCodificado;
+
 
         window.location.href = urlWhatsApp;
       });
