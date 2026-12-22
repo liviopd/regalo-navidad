@@ -408,7 +408,7 @@
   </main>
 
   <script>
-    // 👇 CAMBIÁ ESTE NÚMERO POR TU WHATSAPP (54 + 9 + código de área sin 0 + número sin 15)
+      // 👇 CAMBIÁ ESTE NÚMERO POR TU WHATSAPP (54 + 9 + código de área sin 0 + número sin 15)
     const TELEFONO_REPRESENTANTE = "5492964540619";
 
     const mensajesWhatsApp = {
@@ -427,12 +427,10 @@
         const textoCodificado = encodeURIComponent(mensajesWhatsApp[tipo]);
         const urlWhatsApp = `https://wa.me{TELEFONO_REPRESENTANTE}?text=${textoCodificado}`;
 
-        setTimeout(() => {
-          window.open(urlWhatsApp, '_blank');
-        }, 300);
+        window.location.href = urlWhatsApp;
       });
     });
-
+    
     const btnDescubrir = document.getElementById('btn-descubrir');
     const pantallaIntro = document.getElementById('pantalla-intro');
     const pantallaRegalo = document.getElementById('pantalla-regalo');
